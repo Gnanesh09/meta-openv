@@ -1,3 +1,13 @@
+---
+title: support-ops-openv
+emoji: "🛠️"
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Support Ops OpenEnv
 
 A real-world OpenEnv benchmark for **customer support ticket triage and incident response**.
