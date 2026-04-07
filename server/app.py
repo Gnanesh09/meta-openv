@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from typing import Optional
 
+import uvicorn
 from fastapi import Body, FastAPI
 from pydantic import BaseModel
 
@@ -18,6 +19,11 @@ DEFAULT_TASK: TaskName = os.getenv("SUPPORT_OPS_TASK", "easy_priority_routing") 
 ENV = SupportOpsEnvironment(task_name=DEFAULT_TASK)
 
 app = FastAPI(title="Support Ops OpenEnv", version="1.0.0")
+
+
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"status": "ok", "service": "support_ops_openenv"}
 
 
 @app.get("/health")
@@ -41,3 +47,14 @@ def step(action: SupportOpsAction) -> StepResult:
 @app.get("/state", response_model=SupportOpsState)
 def state() -> SupportOpsState:
     return ENV.state()
+
+
+def main() -> None:
+    host = os.getenv("HOST", "0.0.0.0")
+    port = int(os.getenv("PORT", "8000"))
+    workers = int(os.getenv("WORKERS", "1"))
+    uvicorn.run("server.app:app", host=host, port=port, workers=workers)
+
+
+if __name__ == "__main__":
+    main()
