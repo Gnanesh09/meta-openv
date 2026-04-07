@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from fastapi import FastAPI
+from fastapi import Body, FastAPI
 from pydantic import BaseModel
 
 from models import StepResult, SupportOpsAction, SupportOpsState, TaskName
@@ -26,8 +26,9 @@ def health() -> dict[str, str]:
 
 
 @app.post("/reset", response_model=StepResult)
-def reset(payload: ResetRequest) -> StepResult:
-    observation = ENV.reset(task_name=payload.task_name)
+def reset(payload: Optional[ResetRequest] = Body(default=None)) -> StepResult:
+    task_name = payload.task_name if payload else None
+    observation = ENV.reset(task_name=task_name)
     return StepResult(observation=observation, reward=0.0, done=False, info={"task_name": observation.task_name})
 
 
