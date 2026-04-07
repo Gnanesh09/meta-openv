@@ -1,0 +1,34 @@
+name: support_ops_env
+version: "1.0.0"
+description: |
+  Real-world customer support triage environment for RL/agent evaluation.
+  Agents must classify priority, route tickets, set SLA/escalation, and draft incident-safe replies.
+license: MIT
+author: openenv-hackathon
+entrypoint:
+  server: server.app:app
+  client: client:SupportOpsEnv
+models:
+  action: models:SupportOpsAction
+  observation: models:SupportOpsObservation
+  reward: models:SupportOpsReward
+  state: models:SupportOpsState
+runtime:
+  framework: fastapi
+  host: 0.0.0.0
+  port: 8000
+tags:
+  - openenv
+  - customer-support
+  - triage
+  - security-incident
+tasks:
+  - id: easy_priority_routing
+    difficulty: easy
+    grader: task_graders:grade_easy_priority_routing
+  - id: medium_billing_refund
+    difficulty: medium
+    grader: task_graders:grade_medium_billing_refund
+  - id: hard_security_incident
+    difficulty: hard
+    grader: task_graders:grade_hard_security_incident
